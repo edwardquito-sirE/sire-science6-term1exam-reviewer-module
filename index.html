@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science 6: 1st Term Exam Quest Hub 🚀</title>
+    <style>
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --secondary: #EF4444;
+            --accent: #F59E0B;
+            --success: #10B981;
+            --dark: #0F172A;
+            --light-bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: #F1F5F9; color: var(--dark); line-height: 1.7; padding-bottom: 3rem; }
+
+        header {
+            background: linear-gradient(135deg, #1E293B 0%, #2563EB 100%);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            border-bottom: 6px solid var(--accent);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        header p { font-size: 1.1rem; opacity: 0.95; }
+
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+
+        /* Navigation */
+        .nav-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 2rem; }
+        .tab-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37,99,235,0.3);
+        }
+
+        /* Quest Cards */
+        .quest-card {
+            display: none;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .quest-card.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Competency Box */
+        .competency-box {
+            background: #EFF6FF;
+            border-left: 6px solid var(--primary);
+            padding: 1.25rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .competency-box h4 { color: var(--primary-dark); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 0.5rem; }
+        .competency-box ul { padding-left: 1.2rem; }
+        .competency-box li { font-size: 0.95rem; color: #334155; margin-bottom: 0.3rem; }
+
+        h2 { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+        h3 { color: #1E293B; margin: 1.5rem 0 1rem 0; font-size: 1.3rem; }
+
+        /* Media & Grids */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin: 1.5rem 0; }
+        
+        .info-card {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .info-card:hover { transform: translateY(-4px); }
+        .info-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 0.8rem; }
+        .info-card h4 { color: var(--primary); margin-bottom: 0.4rem; }
+
+        /* Interactive Matter Lab Simulator */
+        .lab-box {
+            background: linear-gradient(180deg, #F1F5F9 0%, #E2E8F0 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            border: 2px dashed var(--primary);
+        }
+        .state-display { font-size: 1.6rem; font-weight: 800; color: var(--dark); margin: 1rem 0; min-height: 50px; }
+        
+        /* Particle Simulator Box & States */
+        .particle-box {
+            height: 160px;
+            background: #FFFFFF;
+            border-radius: 12px;
+            margin: 1.5rem auto;
+            max-width: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
+            transition: all 0.5s ease-in-out;
+            overflow: hidden;
+        }
+
+        .particle {
+            width: 22px;
+            height: 22px;
+            background: var(--primary);
+            border-radius: 50%;
+            transition: all 0.5s ease-in-out;
+        }
+
+        /* Solid State Layout */
+        .particle-box.solid {
+            gap: 4px;
+            width: 120px;
+            flex-wrap: wrap;
+        }
+        .particle-box.solid .particle {
+            background: #2563EB;
+            animation: vibrate 0.2s infinite alternate;
+        }
+
+        /* Liquid State Layout */
+        .particle-box.liquid {
+            gap: 16px;
+            width: 260px;
+            flex-wrap: wrap;
+        }
+        .particle-box.liquid .particle {
+            background: #0284C7;
+            animation: float 1.8s infinite ease-in-out alternate;
+        }
+
+        /* Gas State Layout */
+        .particle-box.gas {
+            gap: 45px;
+            width: 420px;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .particle-box.gas .particle {
+            background: #EF4444;
+            animation: bounce 1.2s infinite ease-in-out alternate;
+        }
+
+        /* Molecule Animation Keyframes */
+        @keyframes vibrate {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(2px, 2px); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+
+        @keyframes bounce {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.1) translate(12px, -18px); }
+            100% { transform: scale(0.9) translate(-12px, 12px); }
+        }
+        
+        .btn {
+            background: var(--primary); color: white; border: none; padding: 12px 22px;
+            border-radius: 8px; cursor: pointer; font-weight: 700; transition: background 0.2s, transform 0.1s;
+        }
+        .btn:hover { background: var(--primary-dark); transform: scale(1.03); }
+        .btn-heat { background: var(--secondary); }
+        .btn-heat:hover { background: #DC2626; }
+        .btn-cool { background: #0284C7; }
+        .btn-cool:hover { background: #0369A1; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #E2E8F0; }
+        th { background-color: var(--primary); color: white; font-weight: 700; }
+        tr:nth-child(even) { background-color: #F8FAFC; }
+
+        /* Quiz Styles */
+        .quiz-question { background: #F8FAFC; border-left: 5px solid var(--primary); padding: 1.5rem; margin-bottom: 1.5rem; border-radius: 0 12px 12px 0; }
+        .options-group { display: flex; flex-direction: column; gap: 10px; margin-top: 1rem; }
+        .option-btn {
+            background: white; border: 2px solid #CBD5E1; padding: 12px 18px; border-radius: 8px;
+            text-align: left; cursor: pointer; font-weight: 600; color: #334155; transition: all 0.2s;
+        }
+        .option-btn:hover { background: #F1F5F9; border-color: var(--primary); }
+        .option-btn.correct { background: #D1FAE5 !important; border-color: var(--success) !important; color: #065F46; font-weight: bold; }
+        .option-btn.incorrect { background: #FEE2E2 !important; border-color: var(--secondary) !important; color: #991B1B; }
+
+        .score-board {
+            position: sticky; top: 15px; background: #1E293B; color: white; padding: 1.2rem;
+            border-radius: 12px; text-align: center; font-size: 1.3rem; font-weight: 800; margin-bottom: 2rem; z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Science 6 Exam Reviewer & Quest Hub 🚀</h1>
+        <p>Master your 1st Term Competencies & Win the Boss Battle!</p>
+    </header>
+
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="openQuest('overview')">🗺️ Quest Overview</button>
+            <button class="tab-btn" onclick="openQuest('quest1')">🧪 Quest 1: Matter</button>
+            <button class="tab-btn" onclick="openQuest('quest2')">🫀 Quest 2: Circulatory</button>
+            <button class="tab-btn" onclick="openQuest('quest3')">🌿 Quest 3: Plants & Animals</button>
+            <button class="tab-btn" onclick="openQuest('quest4')">🕵️ Quest 4: Fair Test</button>
+            <button class="tab-btn" onclick="openQuest('bossbattle')">🏆 Boss Battle (Mock Exam)</button>
+        </div>
+
+        <!-- OVERVIEW -->
+        <div id="overview" class="quest-card active">
+            <h2>Welcome, Grade 6 Master Scientist! 🧬✨</h2>
+            <p>Welcome to your interactive 1st Term Science 6 Reviewer. Think of your upcoming exam as an ultimate <strong>Boss Battle</strong> where you get to unleash all your scientific knowledge!</p>
+            <br>
+            <div class="grid-2">
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="Science Lab">
+                    <h4>Interactive Study Quests</h4>
+                    <p>Explore phase changes, mixtures, bodily superhighways, plant propagation, and fair testing through models and local examples.</p>
+                </div>
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=600&q=80" alt="Exam Battle">
+                    <h4>40-Question Boss Battle</h4>
+                    <p>Challenge yourself with the complete mock exam with real-time scoring to test your readiness!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUEST 1 -->
+        <div id="quest1" class="quest-card">
+            <h2>🧪 Quest 1: The Magic of Matter</h2>
+            
+            <div class="competency-box">
+                <h4>🎯 Curriculum Competencies</h4>
+                <ul>
+                    <li>Describe changes of state for solids, liquids, and gases as melting, evaporation, freezing, condensation using diagrams and flowcharts.</li>
+                    <li>Describe useful everyday examples of uniform and non-uniform mixtures, such as solutions and suspensions.</li>
+                </ul>
+            </div>
+
+            <h3>Part A: Molecular Changes of State</h3>
+            <p>Matter alters its physical phase whenever <strong>heat energy is added or removed</strong>. Adding thermal energy causes tiny particles to speed up and spread apart, while removing heat forces particles to slow down and lock closely together.</p>
+
+            <!-- Interactive Particle Simulator -->
+            <div class="lab-box">
+                <h3>State Change Lab Simulator</h3>
+                <div class="state-display" id="state-text">Phase: SOLID (Ice Cubes 🧊)</div>
+                <div class="particle-box solid" id="particle-container">
+                    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+                    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+                    <div class="particle"></div><div class="particle"></div>
+                </div>
+                <p id="thermal-status" style="margin-bottom: 1rem; font-weight:600; color: #475569;">Heat Energy: Low (Particles tightly packed & vibrating in place)</p>
+                <div style="display:flex; justify-content:center; gap:10px;">
+                    <button class="btn btn-heat" onclick="changeState('heat')">🔥 Add Heat Energy</button>
+                    <button class="btn btn-cool" onclick="changeState('cool')">❄️ Remove Heat Energy</button>
+                </div>
+            </div>
+
+            <h3>Detailed Summary & Local Philippine Examples</h3>
+            <div class="grid-2">
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a6b57?auto=format&fit=crop&w=600&q=80" alt="Melting Ice Cream">
+                    <h4>Melting & Evaporation</h4>
+                    <p><strong>Melting (Solid → Liquid):</strong> Adding heat. <em>Example:</em> Ice cream melting under the tropical sun or coconut oil melting on a warm morning pan.</p>
+                    <p><strong>Evaporation (Liquid → Gas):</strong> Adding heat. <em>Example:</em> Wet school uniforms drying on a clothesline or making dried fish (<em>tuyô</em>) under the sun.</p>
+                </div>
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1548839140-29a749e1bc4e?auto=format&fit=crop&w=600&q=80" alt="Water Drops Condensation">
+                    <h4>Freezing & Condensation</h4>
+                    <p><strong>Freezing (Liquid → Solid):</strong> Removing heat. <em>Example:</em> Making homemade mango <em>ice candy</em> inside the sari-sari store freezer.</p>
+                    <p><strong>Condensation (Gas → Liquid):</strong> Removing heat. <em>Example:</em> Water droplets forming on the outer glass of cold <em>sago't gulaman</em> or dew drops on morning banana leaves.</p>
+                </div>
+            </div>
+
+            <h3>Part B: Uniform vs. Non-Uniform Mixtures</h3>
+            <p>A mixture is formed when two or more substances combine physically without chemical bonds.</p>
+            <table>
+                <tr>
+                    <th>Type</th>
+                    <th>Characteristics</th>
+                    <th>Everyday & Local Examples</th>
+                </tr>
+                <tr>
+                    <td><strong>Uniform (Homogeneous / Solutions)</strong></td>
+                    <td>Components blend completely throughout. You cannot see separate parts. Solute dissolves fully in solvent.</td>
+                    <td>Salt water, sugar tea, lemonade, <em>Toyo-mansi</em> dip (soy sauce & squeezed calamansi juice without seeds).</td>
+                </tr>
+                <tr>
+                    <td><strong>Non-Uniform (Heterogeneous / Suspensions)</strong></td>
+                    <td>Components do not mix evenly. Particles remain suspended temporarily and sink over time. Label warns: <em>"Shake Well Before Use"</em>.</td>
+                    <td>Muddy water, orange juice with pulp, oil-and-vinegar dressing, <em>Halo-halo</em> before mixing, un-stirred <em>Sago't gulaman</em>.</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- QUEST 2 -->
+        <div id="quest2" class="quest-card">
+            <h2>🫀 Quest 2: The Human Superhighway</h2>
+            
+            <div class="competency-box">
+                <h4>🎯 Curriculum Competencies</h4>
+                <ul>
+                    <li>Identify from pictures and diagrams the parts of the circulatory system as heart, blood, and blood vessels, and describe how they work.</li>
+                </ul>
+            </div>
+
+            <p>Your circulatory system is your body's express delivery network! It carries vital oxygen and nutrients to trillions of living cells while removing carbon dioxide and waste products.</p>
+
+            <div class="grid-3">
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=600&q=80" alt="Human Heart Anatomical Model">
+                    <h4>1. The Heart (The Pump)</h4>
+                    <p>A fist-sized muscular organ that continuously contracts to pump blood throughout the body day and night.</p>
+                </div>
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=600&q=80" alt="Blood Cells Concept">
+                    <h4>2. The Blood (Delivery Truck)</h4>
+                    <p>The liquid transport fluid delivering oxygen, nutrients, and water to cells while picking up carbon dioxide waste.</p>
+                </div>
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Blood Vessel Route">
+                    <h4>3. Blood Vessels (Highways)</h4>
+                    <p>The extensive network of tubes guiding blood movement throughout the entire body.</p>
+                </div>
+            </div>
+
+            <h3>Types of Blood Vessels</h3>
+            <table>
+                <tr>
+                    <th>Blood Vessel</th>
+                    <th>Main Job</th>
+                    <th>Direction of Flow</th>
+                    <th>Oxygen Status</th>
+                </tr>
+                <tr>
+                    <td><strong>Arteries</strong></td>
+                    <td>Carry blood <strong>Away</strong> from the heart</td>
+                    <td>Heart → Body Organs</td>
+                    <td>Oxygen-rich (Bright red)</td>
+                </tr>
+                <tr>
+                    <td><strong>Veins</strong></td>
+                    <td>Return blood back <strong>In</strong> to the heart</td>
+                    <td>Body Organs → Heart</td>
+                    <td>Oxygen-poor / CO₂-rich</td>
+                </tr>
+                <tr>
+                    <td><strong>Capillaries</strong></td>
+                    <td>Microscopic connectors for nutrient/gas exchange</td>
+                    <td>Between body cells</td>
+                    <td>Exchange point</td>
+                </tr>
+            </table>
+            <p>💡 <strong>Memory Trick:</strong> <strong>A</strong>rteries go <strong>A</strong>way from the heart!</p>
+        </div>
+
+        <!-- QUEST 3 -->
+        <div id="quest3" class="quest-card">
+            <h2>🌿 Quest 3: Plant Reproduction & Animal Classification</h2>
+
+            <div class="competency-box">
+                <h4>🎯 Curriculum Competencies</h4>
+                <ul>
+                    <li>Describe the different ways that plants reproduce, such as pollination, seed production, and plant propagation.</li>
+                    <li>Plan a simple scientific investigation that includes the features of a fair test, replication, and accurate measurement to determine which type of plant propagation, such as cutting, budding, layering, grafting, works best for garden plants.</li>
+                    <li>Describe the differences between animals with a backbone (vertebrates) and animals without backbones (invertebrates) by using common local examples of each group.</li>
+                </ul>
+            </div>
+
+            <h3>Part A: How Plants Reproduce</h3>
+            <p>Plants reproduce sexually through seeds or asexually through artificial plant propagation.</p>
+            <ul>
+                <li><strong>Sexual Reproduction:</strong> Pollen moves from the male anther to the female stigma during pollination, producing seeds.</li>
+                <li><strong>Plant Propagation (Asexual):</strong> Growing new plants from stems, leaves, or roots without seeds.</li>
+            </ul>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80" alt="Plant Cutting">
+                    <h4>Cutting & Budding</h4>
+                    <p><strong>Cutting:</strong> Stem or leaf section cut and rooted in water/soil. <em>Local examples:</em> Rose, San Francisco, <em>Katakataka</em>.</p>
+                    <p><strong>Budding:</strong> Single bud inserted beneath the bark of a host trunk. <em>Local examples:</em> <em>Calamansi</em>, Orange.</p>
+                </div>
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1615248649083-d02336336611?auto=format&fit=crop&w=600&q=80" alt="Grafting Plants">
+                    <h4>Layering & Grafting</h4>
+                    <p><strong>Layering:</strong> A side branch is bent down into soil to root while attached. <em>Local examples:</em> <em>Sampaguita</em>, Bougainvillea.</p>
+                    <p><strong>Grafting:</strong> Stem (scion) joined onto rooted stock trunk. <em>Local examples:</em> Mango, Avocado.</p>
+                </div>
+            </div>
+
+            <h3>Part B: Animal Kingdom Classification</h3>
+            <p>Animals are classified based on whether they possess an internal spine.</p>
+            <ul>
+                <li><strong>Invertebrates (Without Backbone):</strong> Have soft bodies or hard exoskeletons. <em>Local Examples:</em> Spider, mosquito, crab (<em>alimasag</em>), earthworm, jellyfish.</li>
+                <li><strong>Vertebrates (With Backbone):</strong> Possess internal bony skeletons protecting internal organs.</li>
+            </ul>
+
+            <div class="grid-3">
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=600&q=80" alt="Carabao Mammal">
+                    <h4>1. Mammals 🐂</h4>
+                    <p>Warm-blooded, produce milk, hair/fur. <em>Local:</em> <em>Carabao</em>, <em>Tarsier</em>, Fruit bat.</p>
+                </div>
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=600&q=80" alt="Philippine Bird">
+                    <h4>2. Birds 🦅</h4>
+                    <p>Warm-blooded, feathers, lay eggs. <em>Local:</em> <em>Maya</em> bird, Philippine Eagle.</p>
+                </div>
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=600&q=80" alt="Sea Turtle Pawikan">
+                    <h4>3. Reptiles 🐢</h4>
+                    <p>Cold-blooded, scaly skin. <em>Local:</em> Philippine Cobra, <em>Pawikan</em>, <em>Tuko</em> (Gecko).</p>
+                </div>
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1559253664-ca249d4608c6?auto=format&fit=crop&w=600&q=80" alt="Frog Amphibian">
+                    <h4>4. Amphibians 🐸</h4>
+                    <p>Cold-blooded, moist skin. <em>Local:</em> Philippine Flat-headed Frog, Cane Toad.</p>
+                </div>
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=600&q=80" alt="Bangus Fish">
+                    <h4>5. Fish 🐟</h4>
+                    <p>Cold-blooded, scales, fins & gills. <em>Local:</em> <em>Bangus</em> (Milkfish), Tilapia.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUEST 4 -->
+        <div id="quest4" class="quest-card">
+            <h2>🕵️ Quest 4: Detective Skills (Fair Testing)</h2>
+
+            <div class="competency-box">
+                <h4>🎯 Curriculum Competencies</h4>
+                <ul>
+                    <li>Apply the features of a fair test: a. change one factor, b. measure one factor, and c. keep all other factors the same.</li>
+                    <li>Recognize the features of a fair test and that scientific investigations also involve a) doing at least three trials, or use replication, and b) observing, measuring, and recording accurately.</li>
+                </ul>
+            </div>
+
+            <h3>The 3 Golden Rules of a Fair Test</h3>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Scientific Term</th>
+                    <th>What You Must Do</th>
+                </tr>
+                <tr>
+                    <td><strong>Change ONE Factor</strong></td>
+                    <td>Independent Variable</td>
+                    <td>The single condition you alter deliberately.</td>
+                </tr>
+                <tr>
+                    <td><strong>Measure ONE Factor</strong></td>
+                    <td>Dependent Variable</td>
+                    <td>The specific outcome/growth you measure accurately.</td>
+                </tr>
+                <tr>
+                    <td><strong>Keep Everything Else SAME</strong></td>
+                    <td>Controlled Variables</td>
+                    <td>All other conditions kept identical so they do not spoil testing.</td>
+                </tr>
+            </table>
+
+            <h3>Essential Habits of Real Scientists</h3>
+            <p>1. <strong>Replication (Doing at least 3 Trials):</strong> Never rely on a single attempt! Repeating trials at least 3 times ensures results are consistent and reliable.</p>
+            <p>2. <strong>Accurate Measurement & Recording:</strong> Use exact tools (rulers in centimeters (cm), stopwatches, measuring cups) and record entries in tables immediately.</p>
+
+            <div class="info-card" style="text-align:left; margin-top:1.5rem;">
+                <h4>🔬 Practical Investigation Case Study: Plant Propagation Test</h4>
+                <ul>
+                    <li><strong>Goal:</strong> Determine which propagation method (cutting, budding, layering, grafting) works best for garden plants.</li>
+                    <li><strong>Factor Changed:</strong> Plant propagation method used.</li>
+                    <li><strong>Factor Measured:</strong> Root length in centimeters (cm) after 3 weeks.</li>
+                    <li><strong>Factors Kept Same:</strong> Plant species, soil type, daily water volume, sunlight exposure.</li>
+                    <li><strong>Replication:</strong> Use 3 plant samples for each method (12 total plants) to run 3 simultaneous trials.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BOSS BATTLE EXAM -->
+        <div id="bossbattle" class="quest-card">
+            <h2>🏆 The Boss Battle: 1st Term Mock Exam</h2>
+            <div class="score-board">
+                Exam Score: <span id="current-score">0</span> / 40
+            </div>
+            <div id="quiz-container"></div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Handler
+        function openQuest(questId) {
+            document.querySelectorAll('.quest-card').forEach(card => card.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(questId).classList.add('active');
+            event.currentTarget.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // State Simulator Handler
+        let currentState = 0;
+        const stateClasses = ['solid', 'liquid', 'gas'];
+        const stateData = [
+            { text: "Phase: SOLID (Ice Cubes 🧊)", status: "Heat Energy: Low (Particles tightly packed & vibrating in place)" },
+            { text: "Phase: LIQUID (Water 💧)", status: "Heat Energy: Medium (Particles separated slightly & sliding past each other)" },
+            { text: "Phase: GAS (Water Vapor 🌫️)", status: "Heat Energy: High (Particles far apart & moving rapidly in all directions)" }
+        ];
+
+        function changeState(action) {
+            if (action === 'heat' && currentState < 2) currentState++;
+            if (action === 'cool' && currentState > 0) currentState--;
+
+            document.getElementById('state-text').innerText = stateData[currentState].text;
+            document.getElementById('thermal-status').innerText = stateData[currentState].status;
+
+            const pContainer = document.getElementById('particle-container');
+            pContainer.className = 'particle-box ' + stateClasses[currentState];
+        }
+
+        // 40 Questions Data
+        const quizData = [
+            { q: "1. What physical process occurs when solid ice gains heat energy and turns into a liquid state?", options: ["Freezing", "Evaporation", "Melting", "Condensation"], answer: 2 },
+            { q: "2. Which description accurately defines the process of evaporation?", options: ["A solid transforms into a liquid.", "A liquid transforms into a gas.", "A gas transforms into a liquid.", "A liquid transforms into a solid."], answer: 1 },
+            { q: "3. Following a heavy downpour, sun heat makes puddles on the pavement vanish. What state change is happening?", options: ["Evaporation", "Condensation", "Melting", "Freezing"], answer: 0 },
+            { q: "4. Water boils in a kettle → steam rises → hits a cold cover → liquid drops appear. Which sequence of physical changes is shown?", options: ["Condensation then evaporation", "Melting then freezing", "Evaporation then condensation", "Freezing then melting"], answer: 2 },
+            { q: "5. Which of the following serves as an example of a uniform (homogeneous) mixture?", options: ["Muddy river water", "Table salt fully dissolved in water", "Sand mixed in water", "Vegetable oil stirred in water"], answer: 1 },
+            { q: "6. Why is muddy water classified as a non-uniform (heterogeneous) mixture?", options: ["It is made of a single pure substance.", "Its components are unevenly spread out, allowing visible particles to settle.", "It cannot be separated.", "It transforms instantly into gas."], answer: 1 },
+            { q: "7. Mateo stirs powdered calamansi juice into water until the powder vanishes completely. What kind of mixture did he produce?", options: ["A non-uniform suspension", "An insoluble solid", "A uniform mixture", "A pure chemical element"], answer: 2 },
+            { q: "8. Glass 1 holds sugar fully dissolved in water. Glass 2 holds garden soil stirred into water. Which statement compares them correctly?", options: ["Glass 1 is non-uniform, Glass 2 is uniform.", "Both glasses hold uniform solutions.", "Glass 1 is uniform, Glass 2 is non-uniform.", "Both are pure chemical substances."], answer: 2 },
+            { q: "9. During a fair test, how many variables or factors should a researcher deliberately change?", options: ["Exactly one factor", "Every factor at the same time", "Absolutely no factors", "Only the final recorded results"], answer: 0 },
+            { q: "10. What is the main reason for keeping controlled factors identical throughout a fair test?", options: ["To make comparison impossible", "To confirm that any observed changes were caused solely by the tested variable", "To skip numerical measurements", "To extend investigation length"], answer: 1 },
+            { q: "11. Daniel wants to determine which brand of paper towel holds the most liquid. Which procedure follows a fair test?", options: ["Vary the immersion time for each paper towel brand.", "Use identical sheet sizes, equal volumes of liquid, and measure absorbed liquid precisely.", "Use different sheet sizes with varying liquid amounts.", "Test a single brand only."], answer: 1 },
+            { q: "12. Team A alters only the towel brand. Team B alters both towel brand and sheet dimensions. Which team designed a fair test?", options: ["Team B, because altering multiple variables gives more data.", "Team A, because only a single factor was altered.", "Team B, because varying dimensions improves testing.", "Team A, because no measurements were taken."], answer: 1 },
+            { q: "13. Chloe tests sunlight on mung bean growth. She places one pot in sunshine and one in a dark closet, but gives them different water amounts. Why is it unfair?", options: ["Sunlight is the main variable.", "The amount of water was also altered alongside sunlight.", "Mung beans grow too quickly.", "Plant height can be measured."], answer: 1 },
+            { q: "14. What design represents a fair test for finding the best soil type to grow pechay?", options: ["Plant identical seed counts in equal pots with equal water, varying only the soil type.", "Vary seed quantity, pot dimensions, and water volume across each soil type.", "Use one soil type with different pot sizes.", "Combine different plants while altering soil and light."], answer: 0 },
+            { q: "15. A team drops identical balls from a fixed height 3 times, noting fall times. Which scientific practice are they carrying out?", options: ["Altering every variable simultaneously", "Conducting repeated trials and accurately logging measurements", "Collecting just a single observational note", "Excluding timing measurements"], answer: 1 },
+            { q: "16. Joy measures water temperature three distinct times and records each value in a table. What skill is she demonstrating?", options: ["Estimating values without tools", "Accurate measurement and systematic recording", "Omitting replication", "Manipulating multiple factors"], answer: 1 },
+            { q: "17. Flight times recorded for 3 airplane trials: 2.1 s, 2.2 s, and 4.8 s. The third trial deviates significantly. What should be done first?", options: ["Delete the 4.8 s entry immediately.", "Review experimental procedure for errors, then repeat trial if needed.", "Select the single preferred time value.", "Change the research question."], answer: 1 },
+            { q: "18. Team 1 recorded 45 mL, 46 mL, 45 mL. Team 2 recorded 60 mL once. Team 3 recorded 10 mL, 90 mL, 20 mL. Whose data is most dependable?", options: ["Team 2, because one trial is enough.", "Team 3, because widespread data reflects variety.", "Team 1, because replicated readings are consistent and close to each other.", "All teams are equally dependable."], answer: 2 },
+            { q: "19. Which organ serves as the continuous pump propelling blood across the human body?", options: ["Brain", "Lungs", "Heart", "Stomach"], answer: 2 },
+            { q: "20. What is the primary function of blood vessels in the human body?", options: ["To transport blood throughout all body parts", "To break down solid foods during digestion", "To exclusively regulate body temperature", "To add density to bones"], answer: 0 },
+            { q: "21. Why does the heart pump faster during strenuous physical activity?", options: ["Working muscle tissues require increased oxygen and nutrients transported via blood.", "Blood vessels shut down during physical effort.", "The digestive system requires rapid food breakdown.", "Bones must soften during movement."], answer: 0 },
+            { q: "22. Which statement best summarizes how the heart, blood, and blood vessels work together?", options: ["Blood vessels pump blood, while heart carries oxygen.", "The heart propels blood, blood transports essential materials, and blood vessels act as distribution routes.", "Blood produces vessels while heart digests food.", "Heart stores blood while vessels make blood."], answer: 1 },
+            { q: "23. What would happen immediately if blood vessels failed to transport blood efficiently?", options: ["Ingested food would directly convert into blood cells.", "Body cells would struggle to obtain vital oxygen and nutrient supplies.", "Bones would detach from skeletal structures.", "The heart would cease existing."], answer: 1 },
+            { q: "24. Which daily habit best supports the overall health of your circulatory system?", options: ["Restrict sleep.", "Consume sugary beverages daily.", "Engage in regular exercise, eat nutritious foods, and get sufficient sleep.", "Avoid exercise."], answer: 2 },
+            { q: "25. Which term describes the transfer of pollen grains from the anther to the stigma of a flower?", options: ["Germination", "Pollination", "Digestion", "Evaporation"], answer: 1 },
+            { q: "26. What critical role do seeds play in plant reproduction?", options: ["They directly morph into bloomed flowers.", "They develop into new plants once environmental conditions become favorable.", "They block plants from carrying out photosynthesis.", "They function solely as water-storage units."], answer: 1 },
+            { q: "27. A student collects seeds from a ripe tomato fruit and plants them in soil. What mode of plant reproduction is demonstrated?", options: ["Layering", "Budding", "Seed production", "Grafting"], answer: 2 },
+            { q: "28. Hannah snips a healthy stem from a katakataka plant, places it in moist soil, and nurtures it. What technique is this?", options: ["Cutting", "Seed dispersal", "Pollination", "Grafting"], answer: 0 },
+            { q: "29. Gardener X uses seeds, while Gardener Y grows a new plant using a stem cutting. How do their techniques compare?", options: ["Both gardeners rely exclusively on seeds.", "Gardener X uses sexual reproduction via seeds, whereas Gardener Y uses vegetative propagation.", "Gardener X performs grafting; Gardener Y performs pollination.", "Both require flowers to succeed."], answer: 1 },
+            { q: "30. To rapidly multiply identical copies of a high-quality parent plant, which method should a gardener select?", options: ["Waiting for natural seed formation", "Propagating via stem cuttings", "Removing flower buds prior to pollination", "Depriving parent plant of water"], answer: 1 },
+            { q: "31. A class compares stem cutting versus layering on sampaguita plants. Which investigation layout is most suitable?", options: ["Apply cutting to 1 plant and layering to 10 plants.", "Select equal numbers of identical plants, apply each method, keep environmental factors constant, and count rooted plants.", "Use different plant species for each method.", "Alter soil, water, light, and technique simultaneously."], answer: 1 },
+            { q: "32. Which recorded data set offers the best evidence for deciding which plant propagation technique is superior?", options: ["Total count of students observing trial", "Quantity of plants successfully developing roots within a fixed timeframe", "Brand of ledger notebook used", "Paint color of laboratory walls"], answer: 1 },
+            { q: "33. Cutting group is watered daily; layering group is watered twice weekly. Why are these experimental results invalid?", options: ["Five plants were tested per group.", "The trials took place outdoors in a garden.", "The test groups were subjected to unequal watering schedules.", "Rooted plant totals were counted."], answer: 2 },
+            { q: "34. Results after 14 days: stem cutting—4 out of 5 rooted; layering—3 out of 5 rooted. Which inference is logically supported?", options: ["Stem cutting proved more effective under these specific trial conditions.", "Stem cutting is universally superior for propagating all plants.", "Water is entirely unnecessary for root development.", "Layering is incapable of generating roots."], answer: 0 },
+            { q: "35. Which of the following animals belongs to the vertebrate group?", options: ["Garden snail", "Earthworm", "Tilapia", "Monarch butterfly"], answer: 2 },
+            { q: "36. What defining structural feature characterizes a vertebrate animal?", options: ["Presence of an internal backbone", "Possession of jointed wings for flight", "Exclusively terrestrial habitat", "Supported by six legs"], answer: 0 },
+            { q: "37. Liam spots a butterfly and a house lizard (tuko). How should he categorize these two organisms?", options: ["Both belong to vertebrates.", "Butterfly is an invertebrate; house lizard is a vertebrate.", "Both belong to invertebrates.", "Butterfly is a vertebrate; house lizard is an invertebrate."], answer: 1 },
+            { q: "38. A student examines a carabao, a garden snail, and an earthworm. What is the correct classification?", options: ["Carabao—invertebrate; snail—vertebrate; earthworm—vertebrate", "Carabao—vertebrate; snail—invertebrate; earthworm—invertebrate", "All three are vertebrates.", "All three are invertebrates."], answer: 1 },
+            { q: "39. Organism 1 has no backbone and a hard exoskeleton (crab). Organism 2 has a backbone and fins (bangus). Which pair corresponds to 1 and 2?", options: ["Chicken and earthworm", "Crab (alimasag) and bangus", "Dog and butterfly", "House lizard and snail"], answer: 1 },
+            { q: "40. A student claims: 'Every creature in our garden is an invertebrate since they are small.' How should you respond?", options: ["Agree, because small animals never have spines.", "Disagree, because size does not dictate classification; small garden animals like maya birds or geckos have backbones.", "Disagree, because all garden animals are vertebrates.", "Agree, because backbones are exclusive to aquatic animals."], answer: 1 }
+        ];
+
+        let userScore = 0;
+        const answeredQuestions = new Set();
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizData.forEach((qData, qIndex) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'quiz-question';
+                qDiv.innerHTML = `<p><strong>${qData.q}</strong></p>`;
+
+                const optsDiv = document.createElement('div');
+                optsDiv.className = 'options-group';
+
+                qData.options.forEach((optText, optIndex) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerText = optText;
+                    btn.onclick = () => checkAnswer(qIndex, optIndex, qData.answer, btn, optsDiv);
+                    optsDiv.appendChild(btn);
+                });
+
+                qDiv.appendChild(optsDiv);
+                container.appendChild(qDiv);
+            });
+        }
+
+        function checkAnswer(qIndex, selectedIndex, correctIndex, clickedBtn, optsDiv) {
+            if (answeredQuestions.has(qIndex)) return;
+            answeredQuestions.add(qIndex);
+
+            const buttons = optsDiv.querySelectorAll('.option-btn');
+            if (selectedIndex === correctIndex) {
+                clickedBtn.classList.add('correct');
+                userScore++;
+                document.getElementById('current-score').innerText = userScore;
+            } else {
+                clickedBtn.classList.add('incorrect');
+                buttons[correctIndex].classList.add('correct');
+            }
+        }
+
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
